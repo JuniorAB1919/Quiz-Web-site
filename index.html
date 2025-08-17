@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div id="login-card" class="card fade-in">
+        <h2>Login to Start</h2>
+        <form id="login-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="John Doe" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="john@example.com" autocomplete="email" required />
+          </div>
+          <p id="login-message" class="message" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button id="start-btn" class="btn primary" type="submit">Start Quiz</button>
+          </div>
+        </form>
+      </div>
+      <div id="quiz-card" class="card fade-in" aria-live="polite">
+        <header class="header">
+          <h1 class="title">Quiz App</h1>
+          <div id="progress" class="progress">Question 1 of N</div>
+          <div id="timer" class="timer" aria-live="polite" title="Time remaining">02:00</div>
+        </header>
+
+        <div id="question" class="question">Loading question...</div>
+        <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
+
+        <div class="actions">
+          <button id="next-btn" class="btn next hidden" type="button">Next</button>
+        </div>
+      </div>
+
+      <div id="result-card" class="card hidden fade-in">
+        <h2>Quiz Finished!</h2>
+        <p id="final-score" class="final-score"></p>
+        <button id="restart-btn" class="btn primary" type="button">Done</button>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
